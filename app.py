@@ -142,7 +142,7 @@ def fetch_data(tickers, start, end):
     raw = yf.download(tickers, start=start, end=end, auto_adjust=True)["Close"]
     return raw.dropna()
 
-with st.spinner("📥 Downloading price data from Yahoo Finance…"):
+with st.spinner(" Downloading price data from Yahoo Finance…"):
     try:
         prices = fetch_data(tickers, start, end)
     except Exception as e:
@@ -177,7 +177,7 @@ with st.spinner(f" Running {n_sim:,} Monte Carlo simulations…"):
 # ─────────────────────────────────────────────
 # OPTIMISATION
 # ─────────────────────────────────────────────
-with st.spinner("⚙️ Optimising portfolios…"):
+with st.spinner(" Optimising portfolios…"):
     n  = len(tickers)
     w0 = np.ones(n) / n
     constraints = {"type": "eq", "fun": lambda w: np.sum(w) - 1}
@@ -276,7 +276,7 @@ with col_ef:
 
 with col_w:
     st.markdown("####  Portfolio Weights")
-    tab1, tab2 = st.tabs(["⭐ Max Sharpe", "🛡️ Min Volatility"])
+    tab1, tab2 = st.tabs([" Max Sharpe", " Min Volatility"])
 
     def weight_chart(weights, title, color):
         idx  = np.argsort(weights)[::-1]
@@ -337,7 +337,7 @@ with col_corr:
     plt.close()
 
 with col_cum:
-    st.markdown("#### 📈 Cumulative Returns")
+    st.markdown("####  Cumulative Returns")
     cum = (1 + returns).cumprod()
     fig, ax = plt.subplots(figsize=(5, 4), facecolor=COLORS["bg"])
     style_ax(ax)
@@ -361,7 +361,7 @@ st.markdown("---")
 # ─────────────────────────────────────────────
 # WEIGHTS TABLE
 # ─────────────────────────────────────────────
-st.markdown("####  Detailed Weights Table")
+st.markdown("#### f Detailed Weights Table")
 df_weights = pd.DataFrame({
     "Asset":          names,
     "Max Sharpe (%)": (w_sharpe * 100).round(2),
@@ -378,6 +378,6 @@ st.dataframe(df_weights, use_container_width=True, hide_index=True)
 st.markdown("---")
 st.markdown(
     "<p style='text-align:center;color:#8b949e;font-size:0.8rem'>"
-    "⚠️ For educational purposes only. Past performance does not guarantee future results. Not financial advice."
+    " For educational purposes only. Past performance does not guarantee future results. Not financial advice."
     "</p>", unsafe_allow_html=True
 )
