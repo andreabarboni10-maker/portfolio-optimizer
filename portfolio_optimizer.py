@@ -30,7 +30,7 @@ TRADING_DAYS = 252
 # 1. DATA
 # ─────────────────────────────────────────────
 def fetch_data(tickers, start, end):
-    print("📥  Downloading price data …")
+    print("  Downloading price data …")
     raw = yf.download(tickers, start=start, end=end, auto_adjust=True)["Close"]
     raw = raw.dropna()
     print(f"    ✓ {len(raw)} trading days loaded ({start} → {end})\n")
@@ -55,7 +55,7 @@ def portfolio_performance(weights, mu, cov):
 # 3. MONTE CARLO SIMULATION
 # ─────────────────────────────────────────────
 def monte_carlo(mu, cov, n=N_PORTFOLIOS):
-    print(f"🎲  Running {n:,} Monte Carlo simulations …")
+    print(f"  Running {n:,} Monte Carlo simulations …")
     n_assets = len(mu)
     results  = np.zeros((3, n))
     weights_store = []
@@ -257,7 +257,7 @@ def build_dashboard(prices, returns, mu, cov,
 
     plt.savefig("portfolio_optimizer_dashboard.png", dpi=180,
                 bbox_inches="tight", facecolor=COLORS["bg"])
-    print("💾  Dashboard saved → portfolio_optimizer_dashboard.png")
+    print("  Dashboard saved → portfolio_optimizer_dashboard.png")
     plt.show()
 
 # ─────────────────────────────────────────────
@@ -273,8 +273,8 @@ if __name__ == "__main__":
     print("─" * 50)
     r_s, v_s, s_s = portfolio_performance(w_sharpe, mu, cov)
     r_m, v_m, s_m = portfolio_performance(w_minvol, mu, cov)
-    print(f"📈  Max Sharpe Portfolio   → Return: {r_s*100:.1f}%  Vol: {v_s*100:.1f}%  Sharpe: {s_s:.2f}")
-    print(f"🛡️   Min Vol Portfolio      → Return: {r_m*100:.1f}%  Vol: {v_m*100:.1f}%  Sharpe: {s_m:.2f}")
+    print(f"  Max Sharpe Portfolio   → Return: {r_s*100:.1f}%  Vol: {v_s*100:.1f}%  Sharpe: {s_s:.2f}")
+    print(f"   Min Vol Portfolio      → Return: {r_m*100:.1f}%  Vol: {v_m*100:.1f}%  Sharpe: {s_m:.2f}")
     print("─" * 50)
 
     build_dashboard(prices, returns, mu, cov,

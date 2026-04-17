@@ -108,7 +108,7 @@ with st.sidebar:
 # ─────────────────────────────────────────────
 # HEADER
 # ─────────────────────────────────────────────
-st.markdown("# 📊 Portfolio Optimizer")
+st.markdown("#  Portfolio Optimizer")
 st.markdown("**Markowitz Efficient Frontier** — Mean-Variance Optimisation with Monte Carlo Simulation")
 st.markdown("---")
 
@@ -156,7 +156,7 @@ cov     = returns.cov()  * TRADING_DAYS
 # ─────────────────────────────────────────────
 # MONTE CARLO
 # ─────────────────────────────────────────────
-with st.spinner(f"🎲 Running {n_sim:,} Monte Carlo simulations…"):
+with st.spinner(f" Running {n_sim:,} Monte Carlo simulations…"):
     n_assets = len(tickers)
     mc_ret, mc_vol, mc_sharpe = [], [], []
     mc_weights = []
@@ -197,7 +197,7 @@ with st.spinner("⚙️ Optimising portfolios…"):
 # ─────────────────────────────────────────────
 # EFFICIENT FRONTIER
 # ─────────────────────────────────────────────
-with st.spinner("📈 Computing efficient frontier…"):
+with st.spinner(" Computing efficient frontier…"):
     target_returns = np.linspace(mu.min(), mu.max(), 80)
     frontier_vols  = []
     for target in target_returns:
@@ -211,7 +211,7 @@ with st.spinner("📈 Computing efficient frontier…"):
 # ─────────────────────────────────────────────
 # METRICS ROW
 # ─────────────────────────────────────────────
-st.markdown("### 📌 Optimal Portfolios at a Glance")
+st.markdown("###  Optimal Portfolios at a Glance")
 c1, c2, c3, c4, c5, c6 = st.columns(6)
 metrics = [
     (c1, "Return",     f"{r_s*100:.1f}%",  "Max Sharpe",     COLORS["accent1"]),
@@ -246,7 +246,7 @@ def style_ax(ax):
 col_ef, col_w = st.columns([3, 2])
 
 with col_ef:
-    st.markdown("#### 🎯 Efficient Frontier")
+    st.markdown("####  Efficient Frontier")
     fig, ax = plt.subplots(figsize=(8, 5), facecolor=COLORS["bg"])
     style_ax(ax)
 
@@ -275,7 +275,7 @@ with col_ef:
     plt.close()
 
 with col_w:
-    st.markdown("#### ⚖️ Portfolio Weights")
+    st.markdown("####  Portfolio Weights")
     tab1, tab2 = st.tabs(["⭐ Max Sharpe", "🛡️ Min Volatility"])
 
     def weight_chart(weights, title, color):
@@ -315,7 +315,7 @@ st.markdown("---")
 col_corr, col_cum = st.columns(2)
 
 with col_corr:
-    st.markdown("#### 🔗 Correlation Matrix")
+    st.markdown("####  Correlation Matrix")
     corr = returns.corr()
     n_a  = len(corr)
     fig, ax = plt.subplots(figsize=(5, 4), facecolor=COLORS["bg"])
@@ -361,7 +361,7 @@ st.markdown("---")
 # ─────────────────────────────────────────────
 # WEIGHTS TABLE
 # ─────────────────────────────────────────────
-st.markdown("#### 📋 Detailed Weights Table")
+st.markdown("####  Detailed Weights Table")
 df_weights = pd.DataFrame({
     "Asset":          names,
     "Max Sharpe (%)": (w_sharpe * 100).round(2),
